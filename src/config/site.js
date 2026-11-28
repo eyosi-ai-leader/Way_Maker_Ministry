@@ -22,7 +22,5 @@ export const siteConfig = {
     name: "Eyosiyas H/Michael",
     url: "https://eyosiyas-portifolio.vercel.app/",
     email: "eyosi4314@gmail.com",
-    phone: "0923 078 426",
-    phoneHref: "tel:+251923078426",
   },
 };
