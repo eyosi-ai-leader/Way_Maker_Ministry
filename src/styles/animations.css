@@ -1,0 +1,68 @@
+/* src/styles/animations.css */
+@keyframes float {
+  50% {
+    transform: translateY(-12px) rotate(-2deg);
+  }
+}
+@keyframes drift {
+  to {
+    transform: translate(40px, 30px) scale(1.12);
+  }
+}
+@keyframes art-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes mq {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* scroll reveal: the .in class is added when the element enters the screen */
+.rv {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(6px);
+  transition: 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.rv.in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.rv:nth-child(2) {
+  transition-delay: 0.1s;
+}
+.rv:nth-child(3) {
+  transition-delay: 0.2s;
+}
+
+/* top scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  left: 0;
+  top: env(safe-area-inset-top, 0px);
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, #9cc4e8, #3d6e9c);
+  z-index: 70;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .rv {
+    opacity: 1;
+    transform: none;
+  }
+}
