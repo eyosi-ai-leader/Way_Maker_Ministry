@@ -5,6 +5,7 @@ import About from "@/features/marketing/components/About";
 import Consulting from "@/features/marketing/components/Consulting";
 import Resources from "@/features/marketing/components/Resources";
 import Hub from "@/features/marketing/components/Hub";
+import Gallery from "@/features/marketing/components/Gallery";
 import Approach from "@/features/marketing/components/Approach";
 import Partners from "@/features/marketing/components/Partners";
 import Contact from "@/features/marketing/components/Contact";
@@ -18,6 +19,7 @@ export default function HomePage() {
       <Consulting />
       <Resources />
       <Hub />
+      <Gallery />
       <Approach />
       <Partners />
       <Contact />

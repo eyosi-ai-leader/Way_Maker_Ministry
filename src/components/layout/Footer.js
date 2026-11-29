@@ -19,8 +19,10 @@ export default function Footer() {
           <a href={developer.url} target="_blank" rel="noopener noreferrer">
             {developer.name}
           </a>
-          <a href={`mailto:${developer.email}`}>{developer.email}</a>
-          <a href={developer.phoneHref}>{developer.phone}</a>
+          {developer.email && (
+            <a href={`mailto:${developer.email}`}>{developer.email}</a>
+          )}
+          {developer.phone && <a href={developer.phoneHref}>{developer.phone}</a>}
         </div>
       </div>
     </footer>

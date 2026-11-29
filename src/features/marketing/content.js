@@ -129,6 +129,13 @@ export const partners = {
   cta: { label: "Become a Partner", topic: "Partnership" },
 };
 
+export const gallery = {
+  eyebrow: "Gallery",
+  title: "Moments from the field",
+  lead: "Gatherings, consultations, and partnerships with churches and business leaders.",
+  pageSize: 12,
+};
+
 export const contactSection = {
   eyebrow: "Get in Touch",
   title: "Let’s prepare the way",

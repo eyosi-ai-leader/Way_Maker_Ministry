@@ -71,3 +71,15 @@
     transform: scaleX(0);
   }
 }
+
+@keyframes gi-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+}
+@keyframes lb-in {
+  from {
+    opacity: 0;
+  }
+}

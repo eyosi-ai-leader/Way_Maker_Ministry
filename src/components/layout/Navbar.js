@@ -17,7 +17,9 @@ export default function Navbar() {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+                    if (entry.isIntersecting) {
+            setActive(entry.target.dataset.nav || `#${entry.target.id}`);
+          }
         });
       },
       { rootMargin: "-45% 0px -50% 0px" }
