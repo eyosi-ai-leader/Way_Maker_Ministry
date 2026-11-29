@@ -1,10 +1,16 @@
 // src/features/marketing/content.js
 export const hero = {
   eyebrow: "Faith · Enterprise · Education",
-  titleBefore: "Preparing the ",
-  titleEm: "Way",
-  titleAfter: " in the Nations",
-  lead: "We consult and partner with churches to unlock educational, professional, and business opportunities in the hardest-to-reach places on earth.",
+  title: [
+    { text: "Bridging " },
+    { em: "Profession" },
+    { text: ", " },
+    { em: "Business" },
+    { text: " and " },
+    { em: "Education" },
+    { text: " to Transform Nations" },
+  ],
+  lead: "We partner with churches to unlock sustainable business, career, and scholarship pathways in the hardest-to-reach places on earth.",
   primaryCta: { label: "Explore Opportunities →", href: "#consulting" },
   secondaryCta: { label: "Partner With Us", href: "#partners" },
   badges: ["Faith", "Enterprise", "Education"],
@@ -29,23 +35,26 @@ export const about = {
   title: "Who We Are",
   lead: "Way Maker is a faith-driven consulting and partnership network dedicated to bridging faith, enterprise, and education in underserved and hard-to-reach regions.",
   vision: {
-    eyebrow: "Our Vision",
+    icon: "◎",
+    title: "Our Vision",
     text: "To see the nations in hard-to-reach countries become disciples of the Lord.",
-    verse:
-      "“A voice of one calling: ‘In the wilderness prepare the way for the LORD; make straight in the desert a highway for our God.’”",
-    cite: "— Isaiah 40:3 (NIV)",
   },
   why: {
     icon: "✦",
     title: "Why We Exist",
     text: "We consult and partner with local and global churches to unlock sustainable educational, professional, and business opportunities in the hardest places on earth—preparing the Lord’s way for His second coming.",
   },
+  verse: {
+    eyebrow: "Scripture",
+    text: "“A voice of one calling: ‘In the wilderness prepare the way for the LORD; make straight in the desert a highway for our God.’”",
+    cite: "— Isaiah 40:3 (NIV)",
+  },
 };
 
 export const consulting = {
   eyebrow: "Investment & Placement Consulting",
-  title: "Pathways for capital, talent, and students",
-  lead: "We connect capital, talent, and students with strategic pathways across key sectors.",
+  title: "Purposeful Capital. Sustainable Return. Kingdom Impact ",
+  lead: "Where Kingdom Vision Meets Market-Ready Enterprise. We connect capital, talent, and students with strategic pathways across key sectors.",
   tabs: [
     {
       id: "p1",
@@ -82,7 +91,7 @@ export const consulting = {
 
 export const resources = {
   eyebrow: "Resources",
-  title: "Real-world insight and inspiration",
+  title: "Equipping professional, business owners and Students",
   lead: "Equipping believers, professionals, and investors.",
   cards: [
     { icon: "❝", title: "Stories", text: "Testimonies of transformation, redemptive business, and impact from the field." },

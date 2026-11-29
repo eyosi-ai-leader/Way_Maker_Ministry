@@ -1,25 +1,25 @@
 // src/config/site.js
 export const siteConfig = {
   name: "Way Maker",
-  title: "Way Maker – Preparing the Way in the Nations",
-  tagline: "Preparing the Way in the Nations",
+  title: "Way Maker – Bridging Profession, Business, and Education to Transform Nations ",
+  tagline: "Bridging Profession, Business, and Education to Transform Nations",
   description:
-    "Way Maker is a faith-driven consulting and partnership network dedicated to bridging faith, enterprise, and education in underserved and hard-to-reach regions.",
+    "We partner with churches to unlock sustainable business, career, and scholarship pathways in the hardest-to-reach places on earth.",
   logo: "/logo.png",
   nav: [
     { label: "About", href: "#about" },
     { label: "Consulting", href: "#consulting" },
     { label: "Resources", href: "#resources" },
-    { label: "The Hub", href: "#hub" },
+    { label: "The Hub & Gallery", href: "#hub" },
     { label: "Contact", href: "#contact" },
   ],
   contact: {
-    email: "info@waymaker.com",
-    phone: "+251 9XX XXX XXX",
-    whatsapp: "+251 9XX XXX XXX",
+    email: "waymakersministry@gmail.com",
+    phone: "+251988775288 ",
+    whatsapp: "+251945369071",
   },
     developer: {
-    name: "Eyosiyas H/Michael",
+    name: "Birhan Software & IT Solutions",
     url: "https://eyosiyas-portifolio.vercel.app/",
     email: "eyosi4314@gmail.com",
   },

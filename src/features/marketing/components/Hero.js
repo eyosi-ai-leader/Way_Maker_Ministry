@@ -10,9 +10,9 @@ export default function Hero() {
         <div>
           <span className="eyebrow">{hero.eyebrow}</span>
           <h1>
-            {hero.titleBefore}
-            <em>{hero.titleEm}</em>
-            {hero.titleAfter}
+            {hero.title.map((part, i) =>
+              part.em ? <em key={i}>{part.em}</em> : part.text
+            )}
           </h1>
           <p className="lead">{hero.lead}</p>
           <div className="cta">
