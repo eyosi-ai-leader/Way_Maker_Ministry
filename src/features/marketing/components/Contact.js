@@ -8,6 +8,8 @@ import { contactSection } from "@/features/marketing/content";
 export default function Contact() {
   const [topic, setTopic] = useState(contactSection.topics[0]);
   const [sent, setSent] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
   const { email, phone, whatsapp } = siteConfig.contact;
 
   // the "Become a Partner" button selects the "Partnership" topic
@@ -17,9 +19,30 @@ export default function Contact() {
     return () => window.removeEventListener("wm:topic", onTopic);
   }, []);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    setSent(true);
+    setLoading(true);
+    setError("");
+
+    const form = event.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      if (!res.ok) throw new Error("Request failed");
+
+      setSent(true);
+      form.reset();
+    } catch {
+      setError("Something went wrong. Please try again or contact us directly.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -55,6 +78,15 @@ export default function Contact() {
 
           <div className="card">
             <form onSubmit={handleSubmit} style={sent ? { display: "none" } : undefined}>
+              {/* honeypot: hidden from humans, bots fill it */}
+              <input
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                style={{ position: "absolute", left: "-9999px" }}
+              />
+
               <input name="name" required placeholder="Your name" aria-label="Name" />
               <input
                 name="email"
@@ -81,12 +113,20 @@ export default function Contact() {
                 placeholder="How can we help?"
                 aria-label="Message"
               />
+
+              {error && (
+                <p role="alert" style={{ color: "crimson", margin: 0 }}>
+                  {error}
+                </p>
+              )}
+
               <button
                 className="btn p"
                 type="submit"
+                disabled={loading}
                 style={{ justifyContent: "center" }}
               >
-                Send Message
+                {loading ? "Sending..." : "Send Message"}
               </button>
             </form>
 
