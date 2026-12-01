@@ -144,6 +144,7 @@ export const contactSection = {
     "Professional Placement",
     "Student Pathways",
     "Partnership",
+    "Other Inquiry",
   ],
   thanksTitle: "Thank you!",
   thanksText: "We’ll be in touch soon.",
