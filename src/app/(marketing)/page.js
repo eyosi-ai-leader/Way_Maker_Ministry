@@ -9,6 +9,7 @@ import Gallery from "@/features/marketing/components/Gallery";
 import Approach from "@/features/marketing/components/Approach";
 import Partners from "@/features/marketing/components/Partners";
 import Contact from "@/features/marketing/components/Contact";
+import Chatbot from "@/features/marketing/Chatbot_AI/Chatbot/Chatbot";
 
 export default function HomePage() {
   return (
@@ -19,6 +20,7 @@ export default function HomePage() {
       <Consulting />
       <Resources />
       <Hub />
+      <Chatbot />
       <Gallery />
       <Approach />
       <Partners />
