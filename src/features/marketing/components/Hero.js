@@ -1,14 +1,43 @@
-// src/features/marketing/components/Hero.js
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import { hero } from "@/features/marketing/content";
-import { siteConfig } from "@/config/site";
+import { hero, heroImages } from "@/features/marketing/content";
+
+const INTERVAL = 5000;
 
 export default function Hero() {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(
+      () => setActive((i) => (i + 1) % heroImages.length),
+      INTERVAL
+    );
+    return () => window.clearInterval(id);
+  }, []);
+
   return (
     <section className="hero">
+      <div className="hero-bg" aria-hidden="true">
+        {heroImages.map((img, i) => (
+          <Image
+            key={img.src}
+            src={img.src}
+            alt=""
+            fill
+            sizes="100vw"
+            loading="eager"
+            priority={i === 0}
+            className="hero-slide"
+            style={{ opacity: i === active ? 1 : 0 }}
+          />
+        ))}
+        <div className="hero-veil" />
+      </div>
+
       <div className="wrap">
-        <div>
-          <span className="eyebrow">{hero.eyebrow}</span>
+        <div className="hero-copy">
           <h1>
             {hero.title.map((part, i) =>
               part.em ? <em key={i}>{part.em}</em> : part.text
@@ -23,22 +52,6 @@ export default function Hero() {
               {hero.secondaryCta.label}
             </a>
           </div>
-        </div>
-
-        <div className="art">
-          <Image
-            src={siteConfig.logo}
-            alt="Way Maker logo mark"
-            width={200}
-            height={200}
-            priority
-            unoptimized
-          />
-          {hero.badges.map((badge, i) => (
-            <span key={badge} className={`fb f${i}`}>
-              {badge}
-            </span>
-          ))}
         </div>
       </div>
     </section>

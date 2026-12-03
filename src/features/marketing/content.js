@@ -1,6 +1,5 @@
 // src/features/marketing/content.js
 export const hero = {
-  eyebrow: "Faith · Enterprise · Education",
   title: [
     { text: "Bridging " },
     { em: "Profession" },
@@ -13,8 +12,15 @@ export const hero = {
   lead: "We partner with churches to unlock sustainable business, career, and scholarship pathways in the hardest-to-reach places on earth.",
   primaryCta: { label: "Explore Opportunities →", href: "#consulting" },
   secondaryCta: { label: "Partner With Us", href: "#partners" },
-  badges: ["Faith", "Enterprise", "Education"],
 };
+
+export const heroImages = [
+  { src: "/Hero/image_1.png", alt: "Profession as a Mission" },
+  { src: "/Hero/image_2.png", alt: "Profession as a Mission" },
+  { src: "/Hero/image_3.png", alt: "Business as a Mission" },
+  { src: "/Hero/image_4.png", alt: "Scholarship as a Mission" },
+  { src: "/Hero/image_5.png", alt: "Entrepreneurship as a Mission" },
+];
 
 export const marqueeItems = [
   "Agriculture & Processing",
